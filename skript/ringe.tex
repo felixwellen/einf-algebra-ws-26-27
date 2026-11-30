@@ -381,10 +381,41 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
   \end{enumerate}
 \end{beispiel}
 
+\begin{bemerkung}
+  Seien \(R=\Z\) und \(I=3\Z\). Dann ist die Abbildung \(\pi:\Z\to \Z/3\Z\) ein Homomorphismus und es gilt für alle \(k\in\Z\)
+  \[
+    [k]=\pi(k)=0 \Leftrightarrow 3|k\rlap{.}
+  \]
+  Damit lassen sich die aus der Schule bekannten Quersummenregeln begründen. Für die Teilbarkeit durch 3 gilt zum Beispiel, dass \(n=\sum_{i=0}^la_i\cdot 10^i\) (mit \(a_i\in\{0,\dots,9\}\)) genau dann durch 3 teilbar ist, wenn die Quersumme \(\sum_{i=0}^la_i\) durch 3 teilbar ist, denn:
+  \begin{align*}
+    3|n \Leftrightarrow &\pi(n)=0 \Leftrightarrow \pi\left(\sum_{i=0}^la_i10^i\right)=0 \\
+    \Leftrightarrow &\sum_{i=0}^l \pi(a_i) \pi(10)^i = 0 \\
+    \Leftrightarrow &\sum_{i=0}^l \pi(a_i) 1^i = 0 \\
+    \Leftrightarrow &\pi\left(\sum_{i=0}^l a_i\right) = 0 \\
+    \Leftrightarrow &3|\sum_{i=0}^l a_i
+  \end{align*}
+\end{bemerkung}
+
 \begin{lemma}
-  Sei \(f:R\to S\) ein Ringhomomorphismus.
-  Dann ist die Einschränkung von \(f\) auf \(R^\times\) ein Homomorphismus \(f|R^\times:R^\times\to S^\times\) der Einheitengruppen. 
+  Seien \(R,S\) Ringe und \(\varphi: R\to S\) Ringhomomorphismus.
+  Für jedes \(s\in S\) gibt genau einen Ringhomomorphismus \(\ev_s=\ev_{s,\varphi}:R[X]\to S\) mit \(\ev_{s,\varphi}(X)=s\).
 \end{lemma}
+
+\begin{beweis}
+  Für konstante Polynome also \(P\in R[X]\) mit \(P\in R\) legen wir fest: \(\ev_{s,\varphi}(P)\coloneq \varphi(P)\).
+  Ein Polynom \(Q\in R[X]\) mit \(\grad(Q)>0\) kann stets geschrieben werden als \(Q=r+XQ_0\) wobei \(r\in R\) und \(\grad(Q_0)<\grad(Q)\).
+  Wir legen fest: \(\ev_{s,\varphi}(P)\coloneq \varphi(r)+s\cdot \ev_{s,\varphi}(Q_0)\)
+  Damit können wir per Induktion über die Grade von \(P,Q\in R[X]\) zeigen,
+  dass \(\ev_s\) ein Ringhomomorphismus ist.
+\ignore{  \(\ev_s(PQ)=\ev_s((a+XP_0)(b+XQ_0))=\ev_s(ab+X(P_0+Q_0+XP_0Q_0))
+  =\ev_s(ab)+s\ev_s(P_0+Q_0+XP_0Q_0)
+  =\ev_s(a)\ev_s(b)+s(\ev_s(P_0)+\ev_s(Q_0)+s\ev_s(P_0)\ev_s(Q_0))
+  =(\ev_s(a)+s\ev_s(P_0))(\ev_s(b)+s\ev_s(Q_0))
+  =\ev_s(a+XP_0)\ev_s(b+XQ_0)\)}
+
+  Sei \(\psi:R[X]\to S\) ein weiterer Ringhomomorphismus mit \(\psi|R=\varphi\) und \(\psi(X)=s\). Wir zeigen per Induktion über den Grad von \(P\in R[X]\), dass \(\psi(P)=\ev_s(P)\) gilt.
+  Für Konstanten \(a\in R[X]\) sind \(\ev_{s_1}(a)=\ev_{s_2}(a)\).
+\end{beweis}
 
 \begin{lemma}
   Sei \(f:R\to S\) ein Ringhomomorphismus.
@@ -393,6 +424,7 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
     Dann ist auch \(f^{-1}(I)\subseteq R\) ein Ideal.
   \item Sei \(J\subseteq R\) ein Ideal und \(f\) surjektiv.
     Dann ist auch \(f(J)\subseteq S\) ein Ideal.
+  \item \(\Kern(f)\coloneq\{x\in R\mid f(x)=0\}\)\index{\(\Kern(f)\)} ist ein Ideal.
   \end{enumerate}
 \end{lemma}
 
@@ -414,3 +446,20 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
 \begin{korollar}
   Jedes maximale Ideal ist auch Primideal.
 \end{korollar}
+
+\begin{satz}
+  Seien \(R,S\) Ringe und \(f:R\to S\) ein Ringhomomorphismus.
+  Für jedes Ideal \(I\subseteq R\) mit \(\Kern(f)\subseteq I\)
+  existiert genau ein Ringhomomorphismus \(\varphi:R/I\to S\) mit \(f=\varphi\circ \pi\).
+\end{satz}
+
+\begin{lemma}
+  Sei \(f:R\to S\) ein Ringhomomorphismus.
+  Dann ist die Einschränkung von \(f\) auf \(R^\times\) ein Homomorphismus \(f|R^\times:R^\times\to S^\times\) der Einheitengruppen. 
+\end{lemma}
+
+\begin{beweis}
+  Seien \(x,y\in R\) mit \(xy=1\).
+  Dann gilt \(1=f(1)=f(xy)=f(x)f(y)\). Also sind \(f(x),f(y)\in S^\times\).
+\end{beweis}
+
