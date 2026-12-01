@@ -396,10 +396,11 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
   \end{align*}
 \end{bemerkung}
 
-\begin{lemma}
+\begin{bemerkung}
   Seien \(R,S\) Ringe und \(\varphi: R\to S\) Ringhomomorphismus.
-  Für jedes \(s\in S\) gibt genau einen Ringhomomorphismus \(\ev_s=\ev_{s,\varphi}:R[X]\to S\) mit \(\ev_{s,\varphi}(X)=s\).
-\end{lemma}
+  Für jedes \(s\in S\) gibt es genau einen Ringhomomorphismus \(\ev_s=\ev_{s,\varphi}:R[X]\to S\) mit \(\ev_{s,\varphi}(X)=s\).
+  \(\ev_s\) nennen wir \begriff{Einsetzungshomomorphismus}.
+\end{bemerkung}
 
 \begin{beweis}
   Für konstante Polynome also \(P\in R[X]\) mit \(P\in R\) legen wir fest: \(\ev_{s,\varphi}(P)\coloneq \varphi(P)\).
@@ -417,15 +418,25 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
   Für Konstanten \(a\in R[X]\) sind \(\ev_{s_1}(a)=\ev_{s_2}(a)\).
 \end{beweis}
 
-\begin{lemma}
+\begin{definition}
+  Sei \(P\in R[X]\). \(\alpha\in R\) heißt Nullstelle von \(P\),
+  wenn \(0=P(\alpha)\coloneq \ev_{\alpha,\id}(P)\) gilt.
+\end{definition}
+
+\begin{bemerkung}
   Sei \(f:R\to S\) ein Ringhomomorphismus.
   \begin{enumerate}[(a)]
+  \item \(\Kern(f)\coloneq\{x\in R\mid f(x)=0\}\)\index{\(\Kern(f)\)} ist ein Ideal.
   \item Sei \(I\subseteq S\) ein Ideal.
     Dann ist auch \(f^{-1}(I)\subseteq R\) ein Ideal.
   \item Sei \(J\subseteq R\) ein Ideal und \(f\) surjektiv.
     Dann ist auch \(f(J)\subseteq S\) ein Ideal.
-  \item \(\Kern(f)\coloneq\{x\in R\mid f(x)=0\}\)\index{\(\Kern(f)\)} ist ein Ideal.
   \end{enumerate}
+\end{bemerkung}
+
+\begin{lemma}
+  Seien \(R\) ein Ring und \(I\subseteq R\) ein Ideal.
+ \(\pi^{-1}\) und \(\pi\) sind zu einander inverse Bijektionen zwischen den Mengen der Ideale in \(R\), die \(I\) enthalten und der Menge der Ideale in \(R/I\).
 \end{lemma}
 
 \begin{satz}
@@ -434,13 +445,12 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
 \end{satz}
 
 \begin{beweis}
-  Sei \(I\neq R\) maximal. Dann gibt es für jedes \(x\in R\) mit \(x\notin I\) ein \(a\in I\) und \(r\in R\), sodass \(rx+a\) eine Einheit ist.
-  Also ist für jedes \(x+I\in R/I\) mit \(x+I\neq 0\), \(rx+I\) eine Einheit in \(R/I\), also auch \(x+I\). Also ist \(R/I\) ein Körper.
+  Mit dem Lemma und der Tatsache, dass ein Ring \(R\) genau dann ein Körper ist,
+  wenn es in \(R\) genau zwei Ideale gibt.
 
-  Sei \(R/I\) Körper und \(J\subseteq R\) ein Ideal mit \(I\subseteq J\).
-  Dann ist \(\pi(J)\subseteq R/I\) ein Ideal, das nicht das Nullideal ist,
-  also gilt \(\pi(J)=R/I\).
-  Dann muss aber schon \(J=R\) gelten, da \(J\) disjunkte Vereinigung von Nebenklassen von \(I\) ist.
+  Die Existenz von Inversen in \(R/I\) lässt sich aber auch direkt und etwas konkreter begründen:
+    Sei \(I\neq R\) maximal. Dann gibt es für jedes \(x\in R\) mit \(x\notin I\) ein \(a\in I\) und \(r\in R\), sodass \(rx+a\) eine Einheit ist.
+  Also ist für jedes \(x+I\in R/I\) mit \(x+I\neq 0\), \(rx+I\) eine Einheit in \(R/I\), also auch \(x+I\). Also ist \(R/I\) ein Körper.
 \end{beweis}
 
 \begin{korollar}
@@ -452,14 +462,4 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
   Für jedes Ideal \(I\subseteq R\) mit \(\Kern(f)\subseteq I\)
   existiert genau ein Ringhomomorphismus \(\varphi:R/I\to S\) mit \(f=\varphi\circ \pi\).
 \end{satz}
-
-\begin{lemma}
-  Sei \(f:R\to S\) ein Ringhomomorphismus.
-  Dann ist die Einschränkung von \(f\) auf \(R^\times\) ein Homomorphismus \(f|R^\times:R^\times\to S^\times\) der Einheitengruppen. 
-\end{lemma}
-
-\begin{beweis}
-  Seien \(x,y\in R\) mit \(xy=1\).
-  Dann gilt \(1=f(1)=f(xy)=f(x)f(y)\). Also sind \(f(x),f(y)\in S^\times\).
-\end{beweis}
 
