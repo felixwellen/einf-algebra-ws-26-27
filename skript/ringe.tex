@@ -332,6 +332,7 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
 \end{definition}
 
 \begin{beispiel}
+  \label{root-minus-1-maximal-ideal}
   \begin{enumerate}
   \item \(p\Z\) für \(p\) Primzahl ist maximales Ideal.
   \item \((X^2+1)\subseteq \Q[X]\) ist ein maximales Ideal.
@@ -458,16 +459,106 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
   Jedes maximale Ideal ist auch Primideal.
 \end{korollar}
 
+\begin{definition}
+  Seien \(R,S\) Ringe und \(f:R\to S\).
+  \(f\) heißt \begriff{Isomorphismus (von Ringen)}, oder \begriff{Ringisomorphismus},
+  wenn \(f\) bijektiv ist. Wir schreiben in diesem Fall \(R\cong S\).
+\end{definition}
+
 \begin{satz}
   Seien \(R,S\) Ringe und \(f:R\to S\) ein Ringhomomorphismus.
   Für jedes Ideal \(I\subseteq R\) mit \(\Kern(f)\subseteq I\)
   existiert genau ein Ringhomomorphismus \(\varphi:R/I\to S\) mit \(f=\varphi\circ \pi\).
 \end{satz}
 
+\begin{beispiel}
+  Sei \(k\) Körper und \(\alpha\in k\).
+  Der Einsetzungshomomorphismus \(\ev_\alpha:k[X]\to k\) ist surjektiv und es gilt
+  \(X-\alpha\in \Kern(\ev_\alpha)\). Es gilt aber auch für jedes \(P\in\Kern(\ev_\alpha)\) bereits \(P\in (X-\alpha)\), weil wir mit Polynomdivision \(r\in k\) und \(D\in k[X]\) finden, sodass \(P=D\cdot (X-\alpha)+r\) gilt und wir durch Einsetzen von \(\alpha\) sehen, dass \(r=0\) gelten muss.
+  Also gilt nach dem Homomorphiesatz \(k[X]/(X-\alpha)\cong k\).
+\end{beispiel}
 
 \subsection{Primfaktorzerlegung}
+\begin{definition}
+  Sei \(R\) nullteilerfreier Ring und \(a,b\in R\).
+  Wir schreiben \(a|b\) und sagen \begriff{\(a\) teilt \(b\)}, wenn \(b\in (a)\) gilt.
+\end{definition}
+
+\begin{definition}
+  Sei \(R\) nullteilerfreier Ring und \(p\in R\setminus\{0\}\) keine Einheit.
+  \begin{enumerate}[(a)]
+  \item \(p\) heißt \begriff{irreduzibel}, wenn für alle \(x,y\in R\) mit \(p=xy\) stets \(x\) oder \(y\) eine Einheit ist.
+  \item \(p\) heißt \begriff{Primelement}, wenn \((p)\) ein Primideal ist.
+  \end{enumerate}
+\end{definition}
+
+\begin{beispiel}
+  \begin{enumerate}[(a)]
+  \item Primzahlen \(p\in \Z\) sind Primelemente.
+  \item Sei \(k\) ein Körper. \((X-\alpha)\in k[X]\) ist irreduzibel und Primelement.
+  \item \(X^2+1\in \Q[X]\) ist irreduzibel (siehe Rechnung bei \ref{root-minus-1-maximal-ideal}).
+  \end{enumerate}
+\end{beispiel}
+
+\begin{bemerkung}
+  Sei \(R\) nullteilerfreier Ring und \(p\in R\setminus\{0\}\) ein Primelement.
+  Dann ist \(p\) irreduzibel.
+\end{bemerkung}
+
+\begin{lemma}
+  Sei \(R\) Hauptidealring und \(p\in R\setminus\{0\}\) keine Einheit.
+  Dann sind die folgenden Aussagen äquivalent:
+  \begin{enumerate}[(i)]
+  \item \(p\) ist irreduzibel.
+  \item \(p\) ist Primelement.
+  \item \((p)\) ist maximales Ideal.
+  \end{enumerate}
+\end{lemma}
+
+\begin{beweis}
+  Zu zeigen: \(p\) irreduzibel \(\Rightarrow (p)\) maximal.
+  Sei \(p\) also irreduzibel und \(x\in R\) mit \(x\notin (p)\), dann gilt \((x,p)=(q)\) für ein \(q\in R\).
+  Damit gilt \(yq=p\) und wegen \(x\notin (p)\) kann \(y\) keine Einheit sein (dann würde \((q)=(p)\) gelten). Also muss \(q\) eine Einheit sein.
+  Damit gilt aber bereits \((x,p)=R\) für beliebige \(x\notin (p)\), also ist \((p)\) maximal.
+\end{beweis}
+
+\begin{definition}
+  Sei \(R\) ein nullteilerfreier Ring.
+  \(R\) heißt \begriff{faktoriell}, wenn sich jede Nicht-Einheit \(a\in R\setminus\{0\}\) als Produkt von irreduziblen \(p_1\cdots p_n\in R\) schreiben lässt:
+  \[
+    a = p_1\cdots p_n
+    \]
+    und die \(p_i\) bis auf Reihenfolge und Multiplikation mit Einheiten eindeutig sind.
+\end{definition}
+
+\begin{bemerkung}
+  In einem faktoriellen Ring \(R\) ist \(a\in R\) genau dann ein Primelement, wenn \(a\) irreduzibel ist.
+\end{bemerkung}
+
+\begin{lemma}
+  Sei \(R\) ein Haupidealring, dann ist \(R\) \begriff{noethersch},
+  das heißt dass es für jede aufsteigende Folge von Idealen
+  \[
+    I_0\subseteq I_1\subseteq \dots
+  \]
+  ein \(n\in\N\) gibt sodass für alle \(k\leq n\) gilt \(I_n=I_k\).
+\end{lemma}
+
+\begin{beweis}
+  Das Ideal \(J\bigcup_{k\in\N}I_k\) ist Hauptideal, also gibt es \(a\in R\) mit \((a)=J\). Dann muss es aber bereits ein \(n\in\N\) mit \(a\in I_n\) geben. Damit gilt aber auch \(J=I_n\).
+\end{beweis}
+
+\begin{satz}
+  Hauptidealringe sind faktoriell.
+\end{satz}
+
+\begin{beweis}
+  Sei \(a\in R\setminus\{0\}\) keine Einheit.
+  Dann ist \(a\) bereits irreduzibel oder \(a=xy\) für nicht Einheiten \(x,y\in R\setminus\{0\}\). Da \(R\) noethersch ist, ist es nicht möglich, dass es unendlich viele Faktorisierungen dieser Art gibt.
+\end{beweis}
 
 \subsection{Der Chinesische Restsatz}
+\rednote{In der Woche 7.-11.12.2026 hält Nico Radovanovic die Vorlesung. Das Skript wird erst nach dieser Woche fortgeführt.}
 
 \subsection{Irreduziblität}
 
