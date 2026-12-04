@@ -472,10 +472,14 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
 \end{satz}
 
 \begin{beispiel}
-  Sei \(k\) Körper und \(\alpha\in k\).
-  Der Einsetzungshomomorphismus \(\ev_\alpha:k[X]\to k\) ist surjektiv und es gilt
-  \(X-\alpha\in \Kern(\ev_\alpha)\). Es gilt aber auch für jedes \(P\in\Kern(\ev_\alpha)\) bereits \(P\in (X-\alpha)\), weil wir mit Polynomdivision \(r\in k\) und \(D\in k[X]\) finden, sodass \(P=D\cdot (X-\alpha)+r\) gilt und wir durch Einsetzen von \(\alpha\) sehen, dass \(r=0\) gelten muss.
-  Also gilt nach dem Homomorphiesatz \(k[X]/(X-\alpha)\cong k\).
+  \begin{enumerate}[(a)]
+  \item Sei \(k\) Körper und \(\alpha\in k\).
+    Der Einsetzungshomomorphismus \(\ev_\alpha:k[X]\to k\) ist surjektiv und es gilt
+    \(X-\alpha\in \Kern(\ev_\alpha)\). Es gilt aber auch für jedes \(P\in\Kern(\ev_\alpha)\) bereits \(P\in (X-\alpha)\), weil wir mit Polynomdivision \(r\in k\) und \(D\in k[X]\) finden, sodass \(P=D\cdot (X-\alpha)+r\) gilt und wir durch Einsetzen von \(\alpha\) sehen, dass \(r=0\) gelten muss.
+    Also gilt nach dem Homomorphiesatz \(k[X]/(X-\alpha)\cong k\).
+  \item \(\ev_{i,\varphi}:\Q[X]\to \C\), wobei \(\varphi:\Q\to \C\) die Inklusion ist,
+    hat als Kern \(\Kern(\ev_i)=(X^2+1)\), da \(X^2+1\) im Kern enthalten ist und wir in \ref{root-minus-1-maximal-ideal} gesehen haben, dass \((X^2+1)\) maximal ist.
+  \end{enumerate}
 \end{beispiel}
 
 \subsection{Primfaktorzerlegung}
