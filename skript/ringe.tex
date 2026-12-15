@@ -567,8 +567,6 @@ wobei die letzte Gleichheit durch \(ya+xb+ab\in I\) zustande kommt.
   Dann ist \(a\) bereits irreduzibel oder \(a=xy\) für nicht Einheiten \(x,y\in R\setminus\{0\}\). Da \(R\) noethersch ist, ist es nicht möglich, dass es unendlich viele Faktorisierungen dieser Art gibt.
 \end{beweis}
 
-\rednote{Stand nach VL vom Freitag 4.12.2026.  }
-
 \subsection{Der Chinesische Restsatz}
 
 \begin{definition}
@@ -701,7 +699,7 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   Sei \(R\) faktorieller Ring und \(f\in R[X]\) mit \(f=\sum_{i=0}^na_iX^i\).
   Der \begriff{Inhalt} von \(f\) ist
   \[
-    \mathrm{Inh}(f)\coloneq (a_0,\dots,a_n)\subeteq R
+    \mathrm{Inh}(f)\coloneq \ggT(a_0,\dots,a_n)\in R
   \]
   \(f\) heißt \begriff{primitiv}, wenn \(\mathrm{Inh}(f)=R\) gilt.  
 \end{definition}
@@ -716,7 +714,28 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   Insbesondere ist \(f\in R[X]\) genau dann prim in \(R[X]\), wenn es prim in \(Q(R)[X]\) ist.
 \end{satz}
 
-\rednote{In der Woche 7.-11.12.2026 hält Nico Radovanovic die Vorlesung. Das Skript wird erst nach dieser Woche fortgeführt.}
+\begin{bemerkung}
+  Seien \(p\in R\) prim und \(f,g\in R[X]\setminus\{0\}\)
+  \begin{enumerate}[(a)]
+  \item \(v_p(\mathrm{Inh(f)})=v_p(f)\)
+  \item \(v_p(\mathrm{Inh}(fg))=v_p(\mathrm{Inh}(f)\mathrm{Inh}(g))\)
+  \item \(\mathrm{Inh}(fg)\) ist assoziiert zu \(\mathrm{Inh}(f)\cdot\mathrm{Inh}(g)\)
+  \item Sind \(f,g\) primitiv, dann auch \(fg\).
+  \end{enumerate}
+\end{bemerkung}
+
+\rednote{Stand nach VL vom Freitag 11.12.2026.  }
+
+\begin{korollar}
+  Sei \(R\) faktoriell.
+  \begin{enumerate}[(a)]
+  \item \(f,g\in R[X]\) ung \(g\) primitiv, dann gilt:
+    \[
+      g|f \text{ in } Q(R)[X]\Rightarrow g|f\text{ in } R[X]
+    \]
+  \item Sei \(f\in R[X]\) primitiv, dann gilt: \(f\) ist genau dann irreduzibel in \(R[X]\), wenn \(f\) irreduzibel in \(Q(R)[X]\) ist.
+  \end{enumerate}
+\end{korollar}
 
 \ignore{
 Freitag sonst:
