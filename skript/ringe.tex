@@ -697,6 +697,25 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   \end{enumerate}
 \end{lemma}
 
+\begin{definition}
+  Sei \(R\) faktorieller Ring und \(f\in R[X]\) mit \(f=\sum_{i=0}^na_iX^i\).
+  Der \begriff{Inhalt} von \(f\) ist
+  \[
+    \mathrm{Inh}(f)\coloneq (a_0,\dots,a_n)\subeteq R
+  \]
+  \(f\) heißt \begriff{primitiv}, wenn \(\mathrm{Inh}(f)=R\) gilt.  
+\end{definition}
+
+\begin{satz}[von Gauß]
+  Sei \(R\) ein faktorieller Ring, dann ist auch \(R[X]\) faktoriell
+  und \(f\in R[X]\) ist genau dann prim in \(R[X]\), wenn gilt:
+  \begin{enumerate}[(i)]
+  \item \(f\) ist prim in \(R\) oder
+  \item \(f\) ist primitiv in \(R[X]\) und Primelement in \(Q(R)[X]\).
+  \end{enumerate}
+  Insbesondere ist \(f\in R[X]\) genau dann prim in \(R[X]\), wenn es prim in \(Q(R)[X]\) ist.
+\end{satz}
+
 \rednote{In der Woche 7.-11.12.2026 hält Nico Radovanovic die Vorlesung. Das Skript wird erst nach dieser Woche fortgeführt.}
 
 \ignore{
