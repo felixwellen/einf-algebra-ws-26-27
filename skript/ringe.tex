@@ -695,6 +695,12 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   \end{enumerate}
 \end{lemma}
 
+\begin{korollar}
+  Sei \(R\) faktoriell und \(f\in R[X]\) normiert.
+  Seien weiter normierte \(g,h\in Q(R)[X]\) mit \(f=gh\) gegeben,
+  dann gilt \(g,h\in R[X]\).
+\end{korollar}
+
 \begin{definition}
   Sei \(R\) faktorieller Ring und \(f\in R[X]\) mit \(f=\sum_{i=0}^na_iX^i\).
   Der \begriff{Inhalt} von \(f\) ist
@@ -703,16 +709,6 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   \]
   \(f\) heißt \begriff{primitiv}, wenn \(\mathrm{Inh}(f)=R\) gilt.  
 \end{definition}
-
-\begin{satz}[von Gauß]
-  Sei \(R\) ein faktorieller Ring, dann ist auch \(R[X]\) faktoriell
-  und \(f\in R[X]\) ist genau dann prim in \(R[X]\), wenn gilt:
-  \begin{enumerate}[(i)]
-  \item \(f\) ist prim in \(R\) oder
-  \item \(f\) ist primitiv in \(R[X]\) und Primelement in \(Q(R)[X]\).
-  \end{enumerate}
-  Insbesondere ist \(f\in R[X]\) genau dann prim in \(R[X]\), wenn es prim in \(Q(R)[X]\) ist.
-\end{satz}
 
 \begin{bemerkung}
   Seien \(p\in R\) prim und \(f,g\in R[X]\setminus\{0\}\)
@@ -724,7 +720,15 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   \end{enumerate}
 \end{bemerkung}
 
-\rednote{Stand nach VL vom Freitag 11.12.2026.  }
+\begin{satz}[von Gauß]
+  Sei \(R\) ein faktorieller Ring, dann ist auch \(R[X]\) faktoriell
+  und \(f\in R[X]\) ist genau dann prim in \(R[X]\), wenn gilt:
+  \begin{enumerate}[(i)]
+  \item \(f\) ist prim in \(R\) oder
+  \item \(f\) ist primitiv in \(R[X]\) und Primelement in \(Q(R)[X]\).
+  \end{enumerate}
+  Insbesondere ist \(f\in R[X]\) genau dann prim in \(R[X]\), wenn es prim in \(Q(R)[X]\) ist.
+\end{satz}
 
 \begin{korollar}
   Sei \(R\) faktoriell.
@@ -736,6 +740,34 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   \item Sei \(f\in R[X]\) primitiv, dann gilt: \(f\) ist genau dann irreduzibel in \(R[X]\), wenn \(f\) irreduzibel in \(Q(R)[X]\) ist.
   \end{enumerate}
 \end{korollar}
+
+\begin{satz}[Nullstellenkriterium]
+  \label{Nullstellenkriterium}
+  Sei \(R\) nullteilerfrei und \(f\in R[X]\) normiert mit \(2\leq \grad(f)\leq 3\).
+  Dann ist \(f\) genau dann irreduzibel, wenn \(f\) keine Nullstelle in \(R\) hat.
+\end{satz}
+
+\begin{satz}[Reduktionskriterium]
+  \label{Reduktionskriterium}
+  Seien \(R\) faktoriell, \(p\in R\) Primelement und \(\pi_p:R[X]\to R/(p)[X]\) durch die Quotientenabbildung \(R\to R/(p)\) induziert.
+  Dann gilt für \(f\in R[X]\setminus R\), dessen Leitkoeffizient nicht von \(p\) geteilt wird:
+  \begin{enumerate}[(i)]
+  \item Wenn \(\pi_p(f)\) irreduzibel ist, dann ist \(f\) irreduzibel in \(Q(R)[X]\).
+  \item Wenn \(\pi_p(f)\) irreduzibel und \(f\) primitiv ist, dann ist  \(f\) irreduzibel in \(R[X]\).
+  \end{enumerate}
+\end{satz}
+
+\begin{beispiel}
+  \begin{enumerate}[(a)]
+  \item Sei \(f\coloneq X^3+X+1\in \Z[X]\).
+    \(\pi_2(f)\) hat keine Nullstelle in \(\F_2\coloneq \Z/2\Z\)
+    und ist damit nach \ref{Nullstellenkriterium} irreduzibel.
+    Also ist nach \ref{Reduktionskriterium} auch \(f\) irreduzibel in \(\Q[X]\) und \(\Z[X]\).
+  \item \(X^2+1\) ist zwar irreduzibel in \(\Q[X]\) und \(\Z[X]\), aber das Bild \(\pi_2(X^2+1)\in \F_2[X]\) hat Nullstellen und ist damit nicht irreduzibel.
+  \end{enumerate}
+\end{beispiel}
+
+\rednote{Stand nach VL vom Dienstag 15.12.2026.  }
 
 \ignore{
 Freitag sonst:
