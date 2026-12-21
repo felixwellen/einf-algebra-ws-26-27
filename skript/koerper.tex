@@ -1,0 +1,101 @@
+\subsection{Grundlegendes zu Körpererweiterungen}
+
+\begin{definition}
+  Seien \(K,L\) Körper.
+  \(f:K\to L\) ist ein \begriff{Körperhomomorphismus},
+  wenn \(f\) ein Ringhomomorphismus ist.
+\end{definition}
+
+\begin{lemma}
+  Sei \(R\) ein Ring.
+  \(R\) ist genau dann ein Körper, wenn es genau zwei Ideale in \(R\) gibt.
+\end{lemma}
+
+\begin{lemma}
+  Seien \(K,L\) Körper und \(f:K\to L\) ein Körperhomomorphismus.
+  Dann ist \(f\) injektiv.
+\end{lemma}
+
+\begin{definition}
+  Ein Körperhomomomorphismus \(f:K\to L\) heißt auch \begriff{Körpererweiterung}
+  und wir schreiben \(K|L\). Wir fassen in dieser Situation \(K\) als Teilkörper von \(L\) auf.
+
+  Im Allgemeinen Fall eines Ringhomomorphismus \(f:R\to S\) sprechen wir von einer \begriff{Ringerweiterung}, wenn \(f\) injektiv ist.
+\end{definition}
+
+\begin{beispiel}
+  \begin{enumerate}
+  \item \(\Q\to \R\) und \(\R\to \C\) sind Körpererweiterungen.
+  \item \(R\to R[X]\) ist Ringerweiterung.
+  \end{enumerate}
+\end{beispiel}
+
+\begin{lemma}
+  Sei \(L|K\) eine Körpererweiterung,
+  dann ist \(L\) ein \(K\)-Vektorraum wobei die Addition von Vektoren einfach die Addition in \(L\) und die Skalarmultiplikation \(\lambda\cdot x\) (mit \(\lambda\in K\), \(x\in L\)) einfach die Multiplikation in \(L\) ist (wir fassen dabei \(\lambda\) als Element von \(L\) auf).
+\end{lemma}
+
+\begin{definition}
+  Ist \(L|K\) eine Körpererweiterung, dann bezeichnen wir mit \([L:K]\coloneq \dim_K(L)\) den \begriff{Grad der Körpererweiterung}\index{\([L:K]\)}.
+  Ist dieser endlich, so heißt die Körpererweiterung \begriff{endlich}.
+\end{definition}
+
+\begin{beispiel}
+  \begin{enumerate}[(a)]
+  \item \([\C:\R]=2\)
+  \item \([\R:\Q]=\infty\)
+  \end{enumerate}
+\end{beispiel}
+
+\begin{definition}
+  Sei \(L|K\) eine Körpererweiterung.
+  Sei \(M\) ein Teilkörper von \(L\) und \(K\subseteq M\), dann heißt \(M\) \begriff{Zwischenkörper} von \(L|K\). Wir schreiben \(L|M|K\).
+\end{definition}
+
+\begin{satz}[Gradformel]
+  Sei \(L|M|K\) eine Erweiterung mit Zwischenkörper \(M\). Dann gilt:
+  \[
+    [L:K]=[L:M]\cdot [M:K]
+    \]
+    wobei wir wie gewohnt \(\cdot \) auf \(\N\cup\{\infty\}\) ausdehnen.
+\end{satz}
+
+\subsection{Algebraische Körpererweiterungen}
+\begin{definition}
+  Sei \(L|K\) eine Körpererweiterung gegeben durch \(\varphi:K\to L\).
+  Sei \(\alpha\in L\).
+  \begin{enumerate}[(a)]
+  \item \(\alpha\) heißt \begriff{algebraisch} über \(K\),
+  wenn es ein Polynom \(f=\sum_{i=0}^na_iX^i\in K[X]\) gibt, sodass \(\alpha\) Nullstelle von \(f\) in \(L\) ist. D.h.\  dass \(\alpha\) Nullstelle von
+  \[
+  f^\varphi\coloneq \sum_{i=0}^n\varphi(a_i)X^i
+  \]
+  ist. 
+\item \(\alpha\) heißt \begriff{transzendent}, wenn \(\alpha\) nicht algebraisch ist.
+\item \(L|K\) heißt \begriff{algebraisch}, wenn alle \(\alpha\in L\) algebraisch sind.
+  \end{enumerate}
+\end{definition}
+
+\begin{beispiel}
+  \begin{enumerate}[(a)]
+  \item \(\R|\Q\). \(\sqrt{2}\in \R\) ist algebaisch.
+  \item \(\R|\Q\) ist nicht algebraisch. Fakt: \(\pi\) ist transzendent. Aus Kardinalitätsgründen ist klar, dass es transzendente Elemente geben muss.
+  \end{enumerate}
+\end{beispiel}
+
+\begin{definition}
+  Sei \(L|K\) Körpererweiterung und \(\alpha\in L\) algebraisch.
+  Dann nennen wir das normierte Polynom \(\mu_{\alpha|K}\in K[X]\) mit \(\mu_{\alpha|K}(\alpha)=0\), das unter allen solchen Polynomen den kleinsten Grad hat, \begriff{Minimalpolynom} von \(\alpha\) über \(K\).
+\end{definition}
+
+\begin{lemma}
+  Seien \(L|K\) Körpererweiterung, gegeben durch \(\varphi:K\to L\), und \(\alpha\in L\) algebraisch.
+  \begin{enumerate}[(a)]
+  \item Sei \(f\in K[X]\) mit \(f^\varphi(\alpha)=0 \Rightarrow \mu_{\alpha|K}|f\).
+  \item Sei \(f\) normiertes, irreduzibles Polynom in \(K[X]\) mit \(f^\varphi(\alpha)=0\). Dann gilt \(\mu_{\alpha|K}=f\).
+  \item \((\mu_{\alpha|K})=\Kern(\ev_{\alpha,\varphi})\).
+  \end{enumerate}
+\end{lemma}
+
+\rednote{Stand nach VL vom Freitag 18.12.2026.  }
+
