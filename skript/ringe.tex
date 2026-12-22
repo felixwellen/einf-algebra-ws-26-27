@@ -747,6 +747,15 @@ Wir setzen ab jetzt stets voraus, dass \(R\) nullteilerfrei ist.
   Dann ist \(f\) genau dann irreduzibel, wenn \(f\) keine Nullstelle in \(R\) hat.
 \end{satz}
 
+\begin{beweis}
+  Sei \(f\) wie oben.
+  Wenn es \(g,h\in R[X]\setminus R^\times\) gibt mit \(f=gh\), dann sind die Leitkoeffizienten von \(g\) und \(h\) Einheiten. Sei ohne Einschränkung der Allgemeinheit \(g=aX+b\) mit \(a\in R^\times\). Dann ist \(-a^{-1}b\) eine Nullstelle von \(f\).
+
+  Gibt es andersrum eine Nullstelle \(\alpha\in R\),
+  dann wird \(f\) von \(X-\alpha\) geteilt.
+
+\end{beweis}
+
 \begin{satz}[Reduktionskriterium]
   \label{Reduktionskriterium}
   Seien \(R\) faktoriell, \(p\in R\) Primelement und \(\pi_p:R[X]\to R/(p)[X]\) durch die Quotientenabbildung \(R\to R/(p)\) induziert.
